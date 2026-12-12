@@ -1,0 +1,19 @@
+{
+  "name": "myrepublic-local-whatsapp-complaint-bot",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.21.1"
+  },
+  "scripts": {
+    "start:openwa": "powershell -ExecutionPolicy Bypass -File ./scripts/start-openwa.ps1",
+    "start:bot": "node ./src/bot.js"
+  },
+  "dependencies": {
+    "@open-wa/socket-client": "^5.12.1",
+    "@open-wa/wa-automate": "5.15.0"
+  },
+  "overrides": {
+    "image-size": "2.0.3"
+  }
+}

@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\View;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        View::composer('layouts.partials.notification-center', function ($view) {
+            $user = Auth::user();
+            $view->with('notificationCount', $user?->unreadNotifications()->count() ?? 0);
+            $view->with('recentNotifications', $user?->notifications()->latest()->limit(8)->get() ?? collect());
+        });
+    }
+}
