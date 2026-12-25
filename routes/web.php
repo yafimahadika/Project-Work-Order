@@ -13,6 +13,12 @@ use App\Http\Controllers\WorkOrderAttachmentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\UserManagementController;
 use App\Http\Controllers\LiveUpdateController;
+use App\Http\Controllers\CustomerRequestController;
+
+Route::get('/pengaduan', [CustomerRequestController::class, 'create'])->name('customer-requests.create');
+Route::post('/pengaduan', [CustomerRequestController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('customer-requests.store');
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [AuthenticatedSessionController::class, 'create'])->name('login');

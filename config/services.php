@@ -38,6 +38,7 @@ return [
     'whatsapp' => [
         'bridge_token' => env('WHATSAPP_BRIDGE_TOKEN'),
         'notify_url' => env('WHATSAPP_NOTIFY_URL', 'http://127.0.0.1:8787/send-message'),
+        'customer_number' => env('WHATSAPP_CUSTOMER_NUMBER'),
     ],
 
 ];

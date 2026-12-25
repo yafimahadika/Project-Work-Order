@@ -8,7 +8,7 @@ Database aplikasi: `myrepublic_work_order`. Semua tabel dikelola dengan Laravel 
 | `users` | Akun, kontak, kata sandi, status aktif | `role_id` mengarah ke `roles`. |
 | `customers` | Identitas pelanggan dan alamat layanan | Satu pelanggan dapat memiliki banyak WO. |
 | `technicians` | Kode pegawai, area layanan, ketersediaan | Profil teknisi mengarah ke satu user. |
-| `work_orders` | Nomor WO, pelanggan, detail layanan, prioritas, status, jadwal | Terhubung ke pelanggan dan pembuat WO. |
+| `work_orders` | Nomor WO, pelanggan, detail layanan, kanal sumber, nomor kontak, prioritas, status, jadwal | Terhubung ke pelanggan dan pembuat WO. Kanal sumber bernilai `web`, `whatsapp`, atau `manual`. |
 | `work_order_assignments` | Teknisi yang ditugaskan, penerimaan, mulai dan selesai | Mengarah ke WO, teknisi, dan petugas penugasan. |
 | `work_order_reports` | Ringkasan hasil, solusi, durasi, status verifikasi | Mengarah ke WO dan teknisi pelapor. |
 | `work_order_attachments` | Path file, nama asli, tipe dan ukuran file | Mengarah ke WO, pengunggah, dan laporan (opsional). |

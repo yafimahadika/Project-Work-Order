@@ -12,7 +12,7 @@ class WorkOrder extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['wo_number', 'customer_id', 'created_by', 'title', 'work_type', 'description', 'service_address', 'priority', 'status', 'scheduled_at', 'completed_at'];
+    protected $fillable = ['wo_number', 'customer_id', 'created_by', 'source_channel', 'contact_phone', 'title', 'work_type', 'description', 'service_address', 'priority', 'status', 'scheduled_at', 'completed_at'];
 
     protected function casts(): array
     {
@@ -42,6 +42,15 @@ class WorkOrder extends Model
             'completed' => 'status-done',
             'delayed', 'cancelled' => 'status-delayed',
             default => 'status-pending',
+        };
+    }
+
+    public function getSourceChannelLabelAttribute(): string
+    {
+        return match ($this->source_channel) {
+            'web' => 'Portal Web',
+            'whatsapp' => 'WhatsApp Bot',
+            default => 'Petugas',
         };
     }
 

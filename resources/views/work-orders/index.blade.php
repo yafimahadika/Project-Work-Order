@@ -44,7 +44,7 @@
           @forelse($workOrders as $workOrder)
             @php($assignment = $workOrder->activeAssignment ?? (in_array($workOrder->status, ['pending_verification', 'completed'], true) ? $workOrder->assignments->first() : null))
             <tr>
-              <td><b class="wo-id">{{ $workOrder->wo_number }}</b><small>Dibuat {{ $workOrder->created_at->locale('id')->translatedFormat('d M Y, H.i') }}</small></td>
+              <td><b class="wo-id">{{ $workOrder->wo_number }}</b><small>Dibuat {{ $workOrder->created_at->locale('id')->translatedFormat('d M Y, H.i') }}</small><small>{{ $workOrder->source_channel_label }}</small></td>
               <td><span class="customer-name">{{ $workOrder->customer->name }}</span><small><i class="bi bi-geo-alt"></i> {{ $workOrder->customer->city ?: $workOrder->service_address }}</small></td>
               <td><span class="customer-name">{{ $workOrder->title }}</span><small>{{ $workOrder->work_type }}</small></td>
               <td><span class="schedule-date">{{ $workOrder->scheduled_at?->locale('id')->translatedFormat('d M Y') ?? 'Belum dijadwalkan' }}</span><small>{{ $workOrder->scheduled_at?->format('H.i') ?? '—' }}</small></td>

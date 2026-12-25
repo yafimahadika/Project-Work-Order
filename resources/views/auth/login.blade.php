@@ -51,7 +51,7 @@
           <button class="btn-login" type="submit"><span>Masuk ke Portal</span><i class="bi bi-arrow-right"></i></button>
           <p class="demo-note"><i class="bi bi-info-circle"></i> Masuk menggunakan akun yang terdaftar.</p>
         </form>
-        <div class="login-help">Ada kendala masuk? <a href="mailto:helpdesk@myrepublic.co.id">Hubungi helpdesk</a></div>
+        <div class="login-help">Ada kendala masuk? <a href="mailto:helpdesk@myrepublic.co.id">Hubungi helpdesk</a><br>Pelanggan MyRepublic? <a href="{{ route('customer-requests.create') }}">Kirim laporan melalui Web</a></div>
       </div>
       <div class="panel-footer"><span>© 2026 MyRepublic · Work Order</span><span><i class="bi bi-circle-fill"></i> Sistem operasional</span></div>
     </section>

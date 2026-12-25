@@ -5,12 +5,12 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Customer;
 use App\Models\Role;
-use App\Models\ServiceType;
 use App\Models\User;
 use App\Models\WorkOrder;
 use App\Models\WorkOrderAttachment;
 use App\Models\WorkOrderHistory;
 use App\Models\WhatsAppComplaint;
+use App\Services\CustomerIssueCatalog;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -50,10 +50,7 @@ class WhatsAppComplaintController extends Controller
 
         return response()->json([
             'ok' => true,
-            'service_types' => ServiceType::query()
-                ->where('is_active', true)
-                ->orderBy('name')
-                ->get(['name']),
+            'service_types' => CustomerIssueCatalog::active(),
         ]);
     }
 
@@ -106,6 +103,8 @@ class WhatsAppComplaintController extends Controller
                 'wo_number' => 'WO-'.now()->format('ymd').'-'.Str::upper(Str::random(6)),
                 'customer_id' => $customer->id,
                 'created_by' => $creator->id,
+                'source_channel' => 'whatsapp',
+                'contact_phone' => $phone,
                 'title' => 'Komplain: '.$validated['issue_type'],
                 'work_type' => $validated['issue_type'],
                 'description' => $validated['description'],

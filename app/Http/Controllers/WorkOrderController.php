@@ -140,6 +140,7 @@ class WorkOrderController extends Controller
                 'wo_number' => 'TMP-'.Str::uuid(),
                 'customer_id' => $customer->id,
                 'created_by' => $request->user()->id,
+                'source_channel' => 'manual',
                 'title' => $validated['title'],
                 'work_type' => $validated['work_type'],
                 'description' => $validated['description'],

@@ -19,8 +19,13 @@ return new class extends Migration
 
         $now = now();
         DB::table('service_types')->insert(collect([
-            'Instalasi Internet', 'Perbaikan Jaringan', 'Gangguan Layanan',
-            'Pemindahan ONT', 'Aktivasi Layanan', 'Perbaikan Kabel Drop', 'Optimasi Sinyal',
+            'Gangguan Koneksi Internet',
+            'Internet Lambat',
+            'Optimasi Wi-Fi / Sinyal',
+            'Pemindahan Perangkat ONT',
+            'Perbaikan Kabel Drop',
+            'Perbaikan Infrastruktur Jaringan',
+            'Pengecekan / Penggantian Perangkat',
         ])->map(fn ($name) => ['name' => $name, 'is_active' => true, 'created_at' => $now, 'updated_at' => $now])->all());
     }
 

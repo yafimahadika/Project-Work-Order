@@ -53,8 +53,8 @@ const requiredFields = [
   ['service_number', 'nomor pelanggan atau ID layanan'],
   ['customer_name', 'nama pelanggan'],
   ['service_address', 'alamat pemasangan'],
-  ['issue_type', 'pilihan jenis pekerjaan'],
-  ['description', 'cerita kendala'],
+  ['issue_type', 'pilihan jenis kendala'],
+  ['description', 'uraian kendala'],
 ];
 
 const schema = {
@@ -125,7 +125,7 @@ function summary(state) {
     `Nama: ${a.customer_name}`,
     `Nomor pelanggan/ID layanan: ${a.service_number}`,
     `Alamat pemasangan: ${a.service_address}`,
-    `Jenis pekerjaan: ${a.issue_type}`,
+    `Jenis kendala: ${a.issue_type}`,
     `Keterangan kendala: ${a.description}`,
     `Foto pendukung: ${state.photoBase64 ? 'Terlampir' : 'Tidak ada'}`,
     '',
@@ -142,7 +142,8 @@ async function extractAnswers(state, latestText) {
         'Jangan menjawab pertanyaan umum, jangan menambah fakta, dan jangan mengarang data.',
         'Isi hanya informasi yang ditulis pelanggan secara eksplisit. Jika belum jelas, gunakan null.',
         'Bahasa percakapan adalah Bahasa Indonesia. Nomor layanan jangan diubah formatnya.',
-        `Jenis pekerjaan sudah dipilih pelanggan sebagai "${state.selectedWorkType || state.answers.issue_type || ''}" dan tidak boleh diganti.`,
+        'Pertahankan uraian kendala dengan jelas dan ringkas. Jangan menambah dugaan penyebab atau informasi yang tidak diberikan pelanggan.',
+        `Jenis kendala sudah dipilih pelanggan sebagai "${state.selectedWorkType || state.answers.issue_type || ''}" dan tidak boleh diganti.`,
         `Nilai yang sudah tercatat: ${JSON.stringify(state.answers)}.`,
         'Untuk koreksi, perbarui hanya nilai yang secara eksplisit dikoreksi pelanggan.',
         `Keluaran wajib mengikuti JSON Schema ini: ${JSON.stringify(schema)}.`,
@@ -227,7 +228,7 @@ async function fetchServiceTypes() {
 
 function serviceTypePrompt(options) {
   return [
-    'Pilih jenis pekerjaan yang paling sesuai dengan kebutuhan Anda dengan membalas angkanya:',
+    'Pilih satu jenis kendala yang paling sesuai dengan membalas angkanya:',
     ...options.map((option, index) => `${index + 1}. ${option.name}`),
   ].join('\n');
 }
@@ -242,7 +243,7 @@ function continueMessage(state) {
     return `Kita lanjut dari verifikasi profil. Nama: ${state.answers.customer_name}; ID layanan: ${state.answers.service_number}; alamat: ${state.answers.service_address}. Balas YA jika sesuai atau KOREKSI jika tidak.`;
   }
   if (state.awaitingWorkType) return serviceTypePrompt(state.serviceTypeOptions || []);
-  if (state.awaitingDescription) return `Jenis pekerjaan: ${state.selectedWorkType}. Silakan ceritakan kendala atau bantuan yang Anda perlukan.`;
+  if (state.awaitingDescription) return `Jenis kendala: ${state.selectedWorkType}. Silakan ceritakan kendala yang Anda alami.`;
   if (!state.verifiedServiceNumber) return 'Silakan kirim nomor pelanggan atau ID layanan untuk melanjutkan.';
   if (state.awaitingPhoto) return 'Silakan kirim foto pendukung atau balas LEWATI untuk melanjutkan.';
   const missing = missingFields(state.answers);
@@ -430,7 +431,7 @@ async function processMessage(client, message) {
     state.awaitingWorkType = false;
     state.awaitingDescription = true;
     await saveState();
-    return reply(client, chatId, `Baik, jenis pekerjaan yang dipilih: ${selected.name}. Sekarang ceritakan kendala atau bantuan yang Anda perlukan. Contoh: "Internet di rumah tidak bisa terhubung sejak pagi."`);
+    return reply(client, chatId, `Baik, jenis kendala yang dipilih: ${selected.name}. Sekarang ceritakan kendala yang Anda alami, misalnya sejak kapan terjadi dan informasi yang terlihat pada modem jika ada. Contoh: "Internet tidak terhubung sejak pagi dan lampu LOS modem menyala merah."`);
   }
 
   // Continue older conversations that confirmed their profile before this menu existed.

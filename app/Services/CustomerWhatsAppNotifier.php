@@ -13,7 +13,7 @@ class CustomerWhatsAppNotifier
 {
     public function send(Customer $customer, string $message, ?WorkOrder $workOrder = null): bool
     {
-        $phone = preg_replace('/\D+/', '', (string) $customer->phone);
+        $phone = preg_replace('/\D+/', '', (string) ($workOrder?->contact_phone ?: $customer->phone));
         if ($phone === '' && $workOrder) {
             $phone = preg_replace('/\D+/', '', (string) WhatsAppComplaint::query()
                 ->where('work_order_id', $workOrder->id)

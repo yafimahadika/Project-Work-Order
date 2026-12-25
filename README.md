@@ -25,7 +25,9 @@ Aplikasi skripsi untuk mengelola Surat Tugas (Work Order) teknisi pelanggan PT. 
 
 5. Buka `http://127.0.0.1:8000`.
 
-Route `/` menyajikan login Laravel dan `/dashboard` dilindungi autentikasi. Data ringkasan dashboard dibaca dari MySQL saat halaman dimuat; database yang masih kosong ditampilkan sebagai nol dan tabel kosong. Jalankan melalui `php artisan serve`, bukan VS Code Live Server. Berkas `index.html` dan `dashboard.html` hanya mengarahkan ke route Laravel.
+Route `/` menyajikan login petugas dan `/dashboard` dilindungi autentikasi. Portal pengaduan pelanggan tersedia di `/pengaduan` dan dapat dibuka tanpa login. Pelanggan dapat mengirim laporan melalui formulir web atau WhatsApp Bot. Isi `WHATSAPP_CUSTOMER_NUMBER` pada `.env` dengan nomor Bot dalam format internasional tanpa tanda `+` agar tombol WhatsApp pada portal aktif. Kedua jalur membuat Work Order pada daftar yang sama dan menyimpan kanal sumber laporan.
+
+Jalankan `php artisan migrate` setelah memperbarui aplikasi agar kolom kanal sumber dan nomor kontak Work Order tersedia. Jalankan melalui `php artisan serve`, bukan VS Code Live Server. Berkas `index.html` dan `dashboard.html` hanya mengarahkan ke route Laravel.
 
 ## Struktur penting
 
